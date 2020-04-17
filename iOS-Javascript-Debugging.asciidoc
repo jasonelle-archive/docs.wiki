@@ -6,8 +6,14 @@ image:https://raw.githubusercontent.com/kasper/phoenix/master/assets/safari-adva
 
 Then open _Xcode_ and *run* your _Jasonette_ project with a Simulator.
 
-Finally select your _Simulator_ inside the _Debug Menu_ .
+Finally select your _Simulator_ inside _Safari's Debug Menu_ .
 
 Choose the JSContext for your App. A _JavaScript_ console should be available.
 
 More details in the https://github.com/kasper/phoenix/wiki/Attaching-to-Web-Inspector-for-Debugging[Phoenix Wiki].
+
+## Troubleshoot
+
+- If the simulator does not appear. Try closing _Safari_ and restart the simulator. The simulator must be open before _Safari_.
+
+- You can also use a normal _iPhone_ if you have a developer license.
