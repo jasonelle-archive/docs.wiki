@@ -6,7 +6,7 @@ image:https://raw.githubusercontent.com/kasper/phoenix/master/assets/safari-adva
 
 Then open _Xcode_ and *run* your _Jasonette_ project with a Simulator.
 
-Finally select your _Simulator inside the _Debug Menu_ .
+Finally select your _Simulator_ inside the _Debug Menu_ .
 
 Choose the JSContext for your App. A _JavaScript_ console should be available.
 
