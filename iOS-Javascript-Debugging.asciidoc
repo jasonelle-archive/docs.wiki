@@ -1,0 +1,13 @@
+If you need to debug _JavaScript_ files in iOS you can use _Safari_ and _iOS Simulator_. (Usually when using a $webcontainer).
+
+First activate https://support.apple.com/en-US/guide/safari/sfri20948/mac[Safari Developer Menu].
+
+image:https://raw.githubusercontent.com/kasper/phoenix/master/assets/safari-advanced-preferences.png[]
+
+Then open _Xcode_ and *run* your _Jasonette_ project with a Simulator.
+
+Finally select your _Simulator inside the _Debug Menu_ .
+
+Choose the JSContext for your App. A _JavaScript_ console should be available.
+
+More details in the https://github.com/kasper/phoenix/wiki/Attaching-to-Web-Inspector-for-Debugging[Phoenix Wiki].
