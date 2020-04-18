@@ -1,3 +1,7 @@
+## Recommended Server
+
+https://github.com/appleboy/gorush
+
 ## Android
 
 _Android_ must use https://firebase.google.com/docs/cloud-messaging[Firebase Cloud Messaging].
