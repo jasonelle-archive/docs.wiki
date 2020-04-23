@@ -235,4 +235,48 @@ And in your view you can access the "custom" attribute simply by accessing "`{{$
   }
  }
 ```
- 
+
+## Firebase trick
+
+You can forge a special json object to trigger _Jasonette_ actions from the notification. You can use `href` or `action`. Note: Firebase need that data properties are only string. So we have to use `JSON.stringify`.
+
+```js
+const message = {
+   notification: {
+      title: 'My Notification Title',
+      body: 'My message',
+   },
+   token, // FCM token from Firebase SDK
+   data: {
+           action: JSON.stringify({
+                   type: "$global.set",
+                   options: {
+                           notifyurl: 'http://special_url'
+                   },
+                   success: {
+                           type: "$href",
+                           options: {
+                                   view: "jason",
+                                   transition: "push",
+                                   fresh:true,
+                                   url: "file://browser.json"
+                           }
+                   }
+           })
+   }
+};
+
+ // Send a message to the device corresponding to the provided
+ // registration token.
+ // https://firebase.google.com/docs/cloud-messaging/send-message#send_messages_to_specific_devices
+
+  return firebase
+    .messaging()
+    .send(message)
+    .then((response) => {
+        // Message Sent
+    })
+    .catch((error) => {
+         // Message Error
+    });
+```
