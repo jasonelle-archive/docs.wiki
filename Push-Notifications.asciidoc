@@ -238,7 +238,7 @@ And in your view you can access the "custom" attribute simply by accessing "`{{$
 
 ## Firebase trick
 
-You can forge a special json object to trigger _Jasonette_ actions from the notification. You can use `href` or `action`. Note: Firebase need that data properties are only string. So we have to use `JSON.stringify`.
+You can forge a special json object to trigger _Jasonette_ actions from the notification. You can use `href` or `action`. Note: Firebase need that data properties are only string. So we have to use `JSON.stringify`. in iOS you can get the _FCM Token_ by using the https://github.com/jasonelle/docs/tree/develop/examples/jasonette/extensions/ios/FirebaseFCMToken[_Firebase Extension_]
 
 ```js
 const message = {
