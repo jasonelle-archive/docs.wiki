@@ -1,6 +1,7 @@
 Throughout the app there are opportunities to add styles. The style attributes that are recognised by jasonelle are:
 
 * background (hex)
+* opacity (n)
 * padding (n)
 * spacing (n)
 * width (n)
