@@ -1,0 +1,1 @@
+A static app isn't interesting at all. Make yours go places with `action `and `href`
