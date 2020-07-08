@@ -1,0 +1,18 @@
+Throughout the app there are opportunities to add styles. The style attributes that are recognised by jasonelle are:
+
+* background (hex)
+* padding (n)
+* spacing (n)
+* width (n)
+* height (n)
+* align (left, center, right)
+* distribution (equalspacing)
+* corner_radius (n)
+* font 
+* size (n)
+* shy (true/false)
+
+(n) a number is expected with no additional text such as em, px.
+
+Invalid styles will be ignored.
+
