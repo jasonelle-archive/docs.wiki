@@ -3,6 +3,7 @@ Throughout the app there are opportunities to add styles. The style attributes t
 * background (hex)
 * opacity (n)
 * padding (n)
+* padding_left, padding_right, padding_top, padding_bottom (n)
 * spacing (n)
 * width (n)
 * height (n)
