@@ -8,6 +8,7 @@ Throughout the app there are opportunities to add styles. The style attributes t
 * align (left, center, right)
 * distribution (equalspacing)
 * corner_radius (n)
+* color (hex)
 * font 
 * size (n)
 * shy (true/false)
