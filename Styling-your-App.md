@@ -4,6 +4,8 @@ Throughout the app there are opportunities to add styles. The style attributes t
 * opacity (n)
 * padding (n)
 * padding_left, padding_right, padding_top, padding_bottom (n)
+* border_width (n)
+* border_color (hex)
 * spacing (n)
 * width (n)
 * height (n)
@@ -11,7 +13,10 @@ Throughout the app there are opportunities to add styles. The style attributes t
 * distribution (equalspacing)
 * corner_radius (n)
 * color (hex)
+* color:disabled (hex?)
+* color:placeholder (hex)
 * font 
+* font:android (bold, italic, sans, serif, monospace, default)
 * size (n)
 * shy (true/false)
 
