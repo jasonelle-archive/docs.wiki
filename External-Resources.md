@@ -12,7 +12,7 @@ An Article in Linux Magazine written by *Dmitri Popov*.
 Some forums posts written by *John Mark* about using [https://bubble.is](https://bubble.is) technology
 alonside *Jasonelle*.
 
-- [Link]: [https://forum.bubble.is/t/10-min-to-convert-your-site-into-an-iphone-ios-android-app/60923](https://forum.bubble.is/t/10-min-to-convert-your-site-into-an-iphone-ios-android-app/60923).
+- Link: [https://forum.bubble.is/t/10-min-to-convert-your-site-into-an-iphone-ios-android-app/60923](https://forum.bubble.is/t/10-min-to-convert-your-site-into-an-iphone-ios-android-app/60923).
 
 ## Old Jasonette Docs
 
