@@ -1,4 +1,5 @@
 # == WRITING IN PROGRESS ==
+Images will be added when I get some time.
 
 OneSignal is a platform that let you send web push, mobile push, e-mails or in-app messages (discount panels, announcements, ...) through the Dashboard (manual) or the REST API for automated notifications.
 
@@ -6,15 +7,20 @@ At the end of this tutorial, you will be able to send global or targeted push no
 
 Official website : [https://onesignal.com/](https://onesignal.com/)
 
+If you want to implement notifications on both platforms (iOS + Android), I suggest you to first follow this tutorial beginning with Android configuration, ignoring all iOS/Apple steps and then read this a second time to integrate it for your iOS app.
+
 # 1- Create accounts and prepare the work
-## 1.1 - Create a OneSignal account
+## 1.1 - Create a OneSignal account (iOS + Android)
 Create a OneSignal account by signing up here : [https://app.onesignal.com/](https://app.onesignal.com/)
 
-## 1.2- Create an Apple Developer account and get a Push Certificate for your app
+## 1.2- Create an Apple Developer account and get a Push Certificate for your app (iOS only)
+### 1.2.1- Create an Apple Developer account
 Create an Apple Developer Account here : [https://developer.apple.com/](https://developer.apple.com/)
 
+### 1.2.2- Enroll in the Apple Developer Program
 Once your account has been created, enroll in the Developer Program (99$/year at the time this article was redacted) : [https://developer.apple.com/programs/enroll/](https://developer.apple.com/programs/enroll/)
 
+### 1.2.3- Add your app ID to your Apple Developer Account
 Once enrolled, add your app identifier in the "Certificates, Identifiers & Profiles" section of your Apple Developer Account [https://developer.apple.com/account/resources/identifiers/list](https://developer.apple.com/account/resources/identifiers/list)
 
 Click on the + blue button next to  the "identifiers" title.
@@ -23,21 +29,35 @@ Then, fill the "description" textbox with a short description to easily retrieve
 Don't touch other values for now and save.
 
 Congratulations, you have successfully linked your app to your Apple Dev Account, your app should now appear in your Apple Developer Account Dashboard.
+
+### 1.2.4- Generate an iOS Push Certificate
+
+Follow this doc to generate a Push Certificate from your Mac : [Generate an iOS Push Certificate - OneSignal docs](https://documentation.onesignal.com/docs/generate-an-ios-push-certificate)
+
+For the 2nd step (Provisioning), the first method with the OneSignal's Automatic Provisioning Tool didn't work for me. I suggest you to directly jump to the second method to manually request the certificate.
  
-## 1.3- Create a Google account and get a Firebase Server key for your app
+## 1.3- Create a Google account and get a Firebase Server key for your app (Android only)
 Create a Google account by accessing one of their services ([Gmail](https://mail.google.com/mail/u/0/) for example)
 
-## 1.4- Get your OneSignal App ID
+Then, follow this doc to add a project in your Firebase Console and generate a Firebase Server Key : [Generate a Firebase Server Key - OneSignal docs](https://documentation.onesignal.com/docs/generate-a-google-server-api-key)
 
 # 2- Integrate OneSignal in your app
 ## 2.1- For Android (Android Studio)
 ## 2.2- For iOS (Xcode)
+Follow this doc to integrate OneSignal into your jasonette app : [iOS SDK Setup - OneSignal docs](https://documentation.onesignal.com/docs/ios-sdk-setup)
 
-# == At this point, your Jasonette App is able to receive global notifications (notifications sent to all app users) sent through OneSignal Dashboard or OneSignal API ==
+Some hints : 
+- Step 3.2 : Don't perform step 3.2 because Jasonette already contains a custom Podfile
+- Step 3.6 : Previous steps didn't generate a new Workspace. you can continue opening your project by opening "Jasonette.xcworkspace"
+- Step 5 : You only need to copy-paste the lines between "//START OneSignal initialization code" and "//END OneSignal initialization code" in the "AppDelegate.m" file. Don't forget to also include "#import <OneSignal/OneSignal.h>" at the top of the file and to replace YOUR_ONESIGNAL_APP_ID by the app ID in your OneSignal Dashboard.
+- You can stop at the end of Step 5. If you want to test, you can perform Step 7.
+
+# == At this point, your Jasonette App is able to receive global notifications (notifications sent to all app users) sent through OneSignal Dashboard or OneSignal API but not targeted push (you can not send notification to specific users) ==
 
 # 3- Extend your Jasonette app to receive targeted notifications
 ## 3.1- Add $onesignal.set action on Android Studio
 ## 3.2- Add $onesignal.set action on Xcode
 
-#4 Limitations
+# 4 Limitations
 TODO : Write something about the minimum iOS or Android version required for OneSignal integration
+iOS min version : 10.0
