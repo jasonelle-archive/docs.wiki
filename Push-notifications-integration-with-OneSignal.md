@@ -52,9 +52,28 @@ Some hints :
 - Step 5 : You only need to copy-paste the lines between "//START OneSignal initialization code" and "//END OneSignal initialization code" in the "AppDelegate.m" file. Don't forget to also include "#import <OneSignal/OneSignal.h>" at the top of the file and to replace YOUR_ONESIGNAL_APP_ID by the app ID in your OneSignal Dashboard.
 - You can stop at the end of Step 5. If you want to test, you can perform Step 7.
 
-# == At this point, your Jasonette App is able to receive global notifications (notifications sent to all app users) sent through OneSignal Dashboard or OneSignal API but not targeted push (you can not send notification to specific users) ==
-
 # 3- Extend your Jasonette app to receive targeted notifications
+At this point, your Jasonette App is able to receive global notifications (notifications sent to all app users) sent through OneSignal Dashboard or OneSignal API but not targeted push (you can not send notification to specific users).
+
+To send notifications to specific/targeted users, we need a little more work. To understand what follows, we need to understand how OneSignal works and what we've done before : 
+
+In the previous steps, you have integrated OneSignal in your app. Now, when a user launch your app and accept push notifications (iOS only), the app sends a device-specific ID to OneSignal servers.
+
+OneSignal is now aware that a new user has registered to push and can send notifications to his device because they previously received an ID attached to this device.
+
+Now, what if you want to send a notification after an action has been done on YOUR server ?
+Easy ! OneSignal comes with a REST API, you can send a notification by simply sending a POST request with the user ID ([Create notifications - OneSignal API docs](https://documentation.onesignal.com/reference/create-notification). Examples in different languages at the end).
+
+But yes, there is a problem : Your server has not attached an ID to a device and so can't target a specific user to send a notification to.
+To fix this problem, there is a simple solution which is to set an "external id" (OneSignal terminology).
+
+You can set as "external id" everything that is used on your server to differentiate users (unique e-mail address, unique ID, unique username, ...).
+
+By following the steps below, you will extend Jasonette ([See docs](https://jasonelle.com/jasonette-old-docs/advanced/#2-extend-actions)) by adding a new action.
+
+The newly added action can be called
+
+
 ## 3.1- Add $onesignal.set action on Android Studio
 ## 3.2- Add $onesignal.set action on Xcode
 
