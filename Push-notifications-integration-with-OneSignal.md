@@ -67,16 +67,32 @@ Easy ! OneSignal comes with a REST API, you can send a notification by simply se
 But yes, there is a problem : Your server has not attached an ID to a device and so can't target a specific user to send a notification to.
 To fix this problem, there is a simple solution which is to set an "external id" (OneSignal terminology).
 
-You can set as "external id" everything that is used on your server to differentiate users (unique e-mail address, unique ID, unique username, ...).
+You can set as "external id" everything that is used on your server to differentiate users (unique e-mail address, unique ID, unique username, ...). By following the steps below, you will extend Jasonette ([See docs](https://jasonelle.com/jasonette-old-docs/advanced/#2-extend-actions)) by adding a new action.
 
-By following the steps below, you will extend Jasonette ([See docs](https://jasonelle.com/jasonette-old-docs/advanced/#2-extend-actions)) by adding a new action.
+This new action let you send an "external_id" to OneSignal servers. This "external id" will be linked with the OneSignal ID generated when openaing or accepting push notifs.
 
-The newly added action can be called
+This action can be called in Jasonette like every other actions. It is defined like this : 
+`"type": "$onesignal.set"
+{"externalid" = "%YOUREXTERNALID%"}`
 
+Example : 
+You implemented this action and call it every time a user log in your app in your JSON. The external ID you choose is the user e-mail address. The same user is running your App on an Android phone and an Ipad : 
+The first times he opens the app on his Android phone, a OneSignal ID associated to his phone is sent to OneSignal servers.
+Then he logs in your app on his android phone. The action associate his mail address to the previously generated OneSignal ID.
+Every times he logs in your app, the externalid will be updated on OneSignal servers.
+
+The first times he opens the app on his iPad, a OneSignal ID associated to his iPad is sent to OneSignal servers (it is not the same ID as the android phone).
+Then he logs in your app on his iPad. The action associate his mail address (which is the same) to the previously generated OneSignal ID.
+
+
+So when you send a targeted notifications by externalid using the mail address of the user, the notification will be sent on the 2 devices associated with his externalid.
+
+TODO : Reformulate paragraph : Need to be more concise.
 
 ## 3.1- Add $onesignal.set action on Android Studio
 ## 3.2- Add $onesignal.set action on Xcode
 
 # 4 Limitations
 TODO : Write something about the minimum iOS or Android version required for OneSignal integration
+
 iOS min version : 10.0
