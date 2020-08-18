@@ -41,9 +41,16 @@ Create a Google account by accessing one of their services ([Gmail](https://mail
 
 Then, follow this doc to add a project in your Firebase Console and generate a Firebase Server Key : [Generate a Firebase Server Key - OneSignal docs](https://documentation.onesignal.com/docs/generate-a-google-server-api-key)
 
+TODO
+
 # 2- Integrate OneSignal in your app
 ## 2.1- For Android (Android Studio)
+
+TODO
+
+
 ## 2.2- For iOS (Xcode)
+
 Follow this doc to integrate OneSignal into your jasonette app : [iOS SDK Setup - OneSignal docs](https://documentation.onesignal.com/docs/ios-sdk-setup)
 
 Some hints : 
@@ -90,7 +97,12 @@ So when you send a targeted notifications by externalid using the mail address o
 TODO : Reformulate paragraph : Need to be more concise.
 
 ## 3.1- Add $onesignal.set action on Android Studio
+
+TODO
+
 ## 3.2- Add $onesignal.set action on Xcode
+
+TODO
 
 # 4 Limitations
 TODO : Write something about the minimum iOS or Android version required for OneSignal integration
