@@ -102,7 +102,14 @@ TODO
 
 ## 3.2- Add $onesignal.set action on Xcode
 
-TODO
+Under "Jasonette" -> "Jasonette" in the project browser, right click on the folder "Actions" then click on "New Group".
+Name this group "$onesignal".
+
+Right click on this new created "$onesignal" folder under "Actions" and choose "New File...".
+Create a new Header file (".h" extension) and name it "JasonOnesignalAction.h".
+
+Replace all the content of this header file by the code below : 
+``
 
 # 4 Limitations
 TODO : Write something about the minimum iOS or Android version required for OneSignal integration
