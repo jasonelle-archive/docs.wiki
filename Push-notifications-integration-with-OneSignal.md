@@ -111,7 +111,61 @@ TODO : Reformulate paragraph : Need to be more concise.
 
 ## 3.1- Add $onesignal.set action on Android Studio
 
-TODO
+Under "app" -> "Java" -> "com.jasonette.seed" in the project browser, right click on the folder "Action" then click on "New" -> "Java Class".
+Name this new class "JasonOnesignalAction".
+Open the  newly created "JasonOnesignalAction.java" and replace the whole content with the one below : 
+
+```java
+package com.jasonette.seed.Action;
+
+import com.onesignal.OneSignal;
+import org.json.JSONObject;
+import android.content.Context;
+import com.jasonette.seed.Helper.JasonHelper;
+import android.util.Log;
+
+public class JasonOnesignalAction {
+
+    public void set(final JSONObject action, JSONObject data, final JSONObject event, final Context context) {
+
+        /*
+         *  This function let you set the external onesignal id for the actual user
+         *
+         *            "type": "$onesignal.set",
+         *            "options": {
+         *              "externalid": "%id%",
+         *            }
+         */
+
+        try {
+            if (action.has("options")) {
+                JSONObject options = action.getJSONObject("options");
+                if(options.has("externalid")){
+
+                    // REGISTER ID
+                    String externalid = options.getString("externalid");
+                    OneSignal.setExternalUserId(externalid);
+                    JasonHelper.next("success", action, new JSONObject(), event, context);
+                }
+                else {
+                    JSONObject err = new JSONObject();
+                    err.put("message", "externalid is empty");
+                    JasonHelper.next("error", action, err, event, context);
+                }
+            }
+            else {
+                JSONObject err = new JSONObject();
+                err.put("message", "$onesignal.set has no options defined");
+                JasonHelper.next("error", action, err, event, context);
+            }
+        } catch (Exception e) {
+            Log.d("Warning", e.getStackTrace()[0].getMethodName() + " : " + e.toString());
+        }
+    }
+}
+
+```
+
 
 ## 3.2- Add $onesignal.set action on Xcode
 
