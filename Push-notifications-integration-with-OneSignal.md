@@ -110,19 +110,22 @@ Create a new Header file (".h" extension) and name it "JasonOnesignalAction.h".
 
 Replace all the content of this header file by the code below : 
 
-> //  JasonOnesignalAction.h
-> //  Jasonette
-> //
-> //  Created by Duck on 14/08/20.
-> //  Copyright © 2017 Jasonette. All rights reserved.
-> //
+```c
+//
+//  JasonOnesignalAction.h
+//  Jasonette
+//
+//  Created by Duck on 14/08/20.
+//  Copyright © 2017 Jasonette. All rights reserved.
+//
 
-> #import "JasonAction.h"
-> #import "JasonHelper.h"
+#import "JasonAction.h"
+#import "JasonHelper.h"
 
-> @interface JasonOnesignalAction : JasonAction
+@interface JasonOnesignalAction : JasonAction
 
-> @end
+@end
+```
 
 # 4 Limitations
 TODO : Write something about the minimum iOS or Android version required for OneSignal integration
