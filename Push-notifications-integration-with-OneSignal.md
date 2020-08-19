@@ -122,8 +122,7 @@ Replace all the content of this header file by the code below :
 
 @interface JasonOnesignalAction : JasonAction
 
-@end
-`
+@end`
 # 4 Limitations
 TODO : Write something about the minimum iOS or Android version required for OneSignal integration
 
