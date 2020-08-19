@@ -127,6 +127,12 @@ Replace all the content of this header file by the code below :
 @end
 ```
 
+Again, right click on the "$onesignal" folder under "Actions" and choose "New File...".
+Create a new Objective-C File (".m" extension) and name it "JasonOnesignalAction.m".
+
+Replace all the content of this Objective-C file by the code below :
+
+```c
 //
 //  JasonOnesignalAction.m
 //  Jasonette
@@ -164,7 +170,7 @@ Replace all the content of this header file by the code below :
 }
 
 @end
-
+```
 
 # 4 Limitations
 TODO : Write something about the minimum iOS or Android version required for OneSignal integration
