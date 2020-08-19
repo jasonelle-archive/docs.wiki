@@ -41,19 +41,29 @@ Create a Google account by accessing one of their services ([Gmail](https://mail
 
 Then, follow this doc to add a project in your Firebase Console and generate a Firebase Server Key : [Generate a Firebase Server Key - OneSignal docs](https://documentation.onesignal.com/docs/generate-a-google-server-api-key)
 
-TODO
-
 # 2- Integrate OneSignal in your app
 ## 2.1- For Android (Android Studio)
 
-TODO
+Follow this doc to integrate OneSignal into your jasonette Android app : [Android SDK Setup - OneSignal docs](https://documentation.onesignal.com/docs/android-sdk-setup)
 
+Some tips : 
+- Step 3.1 : Add the following piece of code in the "Launcher.java" file (under "app" -> "java" -> "com.jasonette.seed" -> "Launcher") : 
+```java
+// OneSignal Initialization
+        OneSignal.startInit(this)
+                .inFocusDisplaying(OneSignal.OSInFocusDisplayOption.Notification)
+                .unsubscribeWhenNotificationsAreDisabled(true)
+                .init();
+```
+
+You can put this code just before the closing bracket (character "}") of the `public void onCreate() {` function. Don't forget to `import com.onesignal.OneSignal;` at the top of this same file.
+- You can stop at the end of Step 3.
 
 ## 2.2- For iOS (Xcode)
 
-Follow this doc to integrate OneSignal into your jasonette app : [iOS SDK Setup - OneSignal docs](https://documentation.onesignal.com/docs/ios-sdk-setup)
+Follow this doc to integrate OneSignal into your jasonette iOS app : [iOS SDK Setup - OneSignal docs](https://documentation.onesignal.com/docs/ios-sdk-setup)
 
-Some hints : 
+Some tips : 
 - Step 3 : The name of your project must be "Jasonette", you can rename it later, after OneSignal integration : in the panel "Identity And Type" on the upper right corner in Xcode, the "Name" textbox must contains "Jasonette"
 - Step 3.2 : Don't perform step 3.2 because Jasonette already contains a custom Podfile
 - Step 3.6 : Previous steps didn't generate a new Workspace. you can continue opening your project by opening "Jasonette.xcworkspace"
