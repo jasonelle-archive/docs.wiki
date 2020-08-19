@@ -1,11 +1,9 @@
-# == WRITING IN PROGRESS ==
-Images will be added when I get some time.
-
 OneSignal is a platform that let you send web push, mobile push, e-mails or in-app messages (discount panels, announcements, ...) through the Dashboard (manual) or the REST API for automated notifications.
 
 At the end of this tutorial, you will be able to send global or targeted push notifications to the users of your Jasonette-made app.
 
-Official website : [https://onesignal.com/](https://onesignal.com/)
+Official website : [https://onesignal.com/](https://onesignal.com/).
+With a free OneSignal account, you can register and send push notifications up to 30k devices.
 
 If you want to implement notifications on both platforms (iOS + Android), I suggest you to first follow this tutorial beginning with Android configuration, ignoring all iOS/Apple steps and then read this a second time to integrate it for your iOS app.
 
@@ -57,7 +55,7 @@ Some tips :
 ```
 
 You can put this code just before the closing bracket (character "}") of the `public void onCreate() {` function. Don't forget to `import com.onesignal.OneSignal;` at the top of this same file.
-- You can stop at the end of Step 3.
+- You can stop at the end of Step 3. Perform Step 5 if you want compatibility for AndroidX.
 
 ## 2.2- For iOS (Xcode)
 
@@ -107,13 +105,13 @@ Then he logs in your app on his iPad. The action associate his mail address (whi
 
 So when you send a targeted notifications by externalid using the mail address of the user, the notification will be sent on the 2 devices associated with his externalid.
 
-TODO : Reformulate paragraph : Need to be more concise.
+_TODO : Reformulate paragraph : Need to be more concise._
 
 ## 3.1- Add $onesignal.set action on Android Studio
 
 Under "app" -> "Java" -> "com.jasonette.seed" in the project browser, right click on the folder "Action" then click on "New" -> "Java Class".
 Name this new class "JasonOnesignalAction".
-Open the  newly created "JasonOnesignalAction.java" and replace the whole content with the one below : 
+Open the  newly created "JasonOnesignalAction.java" and replace the whole content with the lines below : 
 
 ```java
 package com.jasonette.seed.Action;
@@ -164,6 +162,12 @@ public class JasonOnesignalAction {
     }
 }
 
+```
+
+Re build your app. And that's all. You are now able to setup externalid for this device using the following piece of code in your JSON app file : 
+```json
+"type": "$onesignal.set",
+"options": { "externalid": "YOUREXTERNALID" }
 ```
 
 
@@ -240,7 +244,14 @@ Re build your app. And that's all. You are now able to setup externalid for this
 "options": { "externalid": "YOUREXTERNALID" }
 ```
 
-# 4 Limitations
-TODO : Write something about the minimum iOS or Android version required for OneSignal integration
+# 4 Limitations & action description
 
-iOS min version : 10.0
+- You can use the newly created "$onesignal.set" action as any other Jasonette actions.
+- The action succeeded if the externalid has correctly been updated
+- It returns an error if no "options" is defined under the "$onesignal.set" action
+- It also returns an error if the externalid value is empty
+
+
+You must compile your iOS app for iOS version 10.0 minimum, otherwise OneSignal push won't work.
+
+_TODO : Add some images_
