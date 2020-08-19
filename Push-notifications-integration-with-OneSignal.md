@@ -80,8 +80,10 @@ This new action let you send an "external_id" to OneSignal servers. This "extern
 
 This action can be called in Jasonette like every other actions. It is defined like this : 
 ```json
-"type": "$onesignal.set"
-{"externalid" = "%YOUREXTERNALID%"}
+"type": "$onesignal.set",
+              "options": {
+                "externalid": "YOUREXTERNALID"
+              }
 ```
 
 Example : 
@@ -171,8 +173,10 @@ Replace all the content of this Objective-C file by the code below :
 
 Re build your app. And that's all. You are now able to setup externalid for this device using the following piece of code in your JSON app file : 
 ```json
-"type": "$onesignal.set"
-{"externalid" = "YOUREXTERNALID"}
+"type": "$onesignal.set",
+              "options": {
+                "externalid": "YOUREXTERNALID"
+              }
 ```
 
 # 4 Limitations
