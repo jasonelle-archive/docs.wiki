@@ -54,9 +54,10 @@ TODO
 Follow this doc to integrate OneSignal into your jasonette app : [iOS SDK Setup - OneSignal docs](https://documentation.onesignal.com/docs/ios-sdk-setup)
 
 Some hints : 
+- Step 3 : The name of your project must be "Jasonette", you can rename it later, after OneSignal integration : in the panel "Identity And Type" on the upper right corner in Xcode, the "Name" textbox must contains "Jasonette"
 - Step 3.2 : Don't perform step 3.2 because Jasonette already contains a custom Podfile
 - Step 3.6 : Previous steps didn't generate a new Workspace. you can continue opening your project by opening "Jasonette.xcworkspace"
-- Step 5 : You only need to copy-paste the lines between "//START OneSignal initialization code" and "//END OneSignal initialization code" in the "AppDelegate.m" file. Don't forget to also include "#import <OneSignal/OneSignal.h>" at the top of the file and to replace YOUR_ONESIGNAL_APP_ID by the app ID in your OneSignal Dashboard.
+- Step 5 : You only need to copy-paste the lines between `//START OneSignal initialization code` and `//END OneSignal initialization code` in the "AppDelegate.m" file. Don't forget to also include `#import <OneSignal/OneSignal.h>` at the top of the file and to replace YOUR_ONESIGNAL_APP_ID by the app ID in your OneSignal Dashboard.
 - You can stop at the end of Step 5. If you want to test, you can perform Step 7.
 
 # 3- Extend your Jasonette app to receive targeted notifications
