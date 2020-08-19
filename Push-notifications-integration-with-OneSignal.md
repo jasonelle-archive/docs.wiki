@@ -79,8 +79,10 @@ You can set as "external id" everything that is used on your server to different
 This new action let you send an "external_id" to OneSignal servers. This "external id" will be linked with the OneSignal ID generated when openaing or accepting push notifs.
 
 This action can be called in Jasonette like every other actions. It is defined like this : 
-`"type": "$onesignal.set"
-{"externalid" = "%YOUREXTERNALID%"}`
+```json
+"type": "$onesignal.set"
+{"externalid" = "%YOUREXTERNALID%"}
+```
 
 Example : 
 You implemented this action and call it every time a user log in your app in your JSON. The external ID you choose is the user e-mail address. The same user is running your App on an Android phone and an Ipad : 
@@ -165,6 +167,12 @@ Replace all the content of this Objective-C file by the code below :
 }
 
 @end
+```
+
+Re build your app. And that's all. You are now able to setup externalid for this device using the following piece of code in your JSON app file : 
+```json
+"type": "$onesignal.set"
+{"externalid" = "YOUREXTERNALID"}
 ```
 
 # 4 Limitations
