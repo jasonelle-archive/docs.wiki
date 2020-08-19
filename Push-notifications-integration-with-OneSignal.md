@@ -109,20 +109,20 @@ Right click on this new created "$onesignal" folder under "Actions" and choose "
 Create a new Header file (".h" extension) and name it "JasonOnesignalAction.h".
 
 Replace all the content of this header file by the code below : 
-`//`
-`//  JasonOnesignalAction.h`
-`//  Jasonette`
-`//`
-`//  Created by Duck on 14/08/20.`
-`//  Copyright © 2017 Jasonette. All rights reserved.`
-`//`
 
-`#import "JasonAction.h"`
-`#import "JasonHelper.h"`
+> //  JasonOnesignalAction.h
+> //  Jasonette
+> //
+> //  Created by Duck on 14/08/20.
+> //  Copyright © 2017 Jasonette. All rights reserved.
+> //
 
-`@interface JasonOnesignalAction : JasonAction`
+> #import "JasonAction.h"
+> #import "JasonHelper.h"
 
-`@end`
+> @interface JasonOnesignalAction : JasonAction
+
+> @end
 
 # 4 Limitations
 TODO : Write something about the minimum iOS or Android version required for OneSignal integration
