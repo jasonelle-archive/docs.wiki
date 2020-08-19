@@ -127,6 +127,45 @@ Replace all the content of this header file by the code below :
 @end
 ```
 
+//
+//  JasonOnesignalAction.m
+//  Jasonette
+//
+//  Created by Duck on 14/08/2020.
+//  Copyright © 2020 Jasonette. All rights reserved.
+//
+
+//  JasonUtilAction.m
+#import "JasonOnesignalAction.h"
+#import "JasonLogger.h"
+#import <OneSignal/OneSignal.h>
+
+
+@implementation JasonOnesignalAction
+
+
+- (void)set{
+    
+    if (self.options) {
+        NSString * externalid = self.options[@"externalid"];
+
+        if (externalid) {
+            DTLogInfo (@"Called $onesignal.set with options %@", self.options);
+            [OneSignal setExternalUserId:externalid];
+            [[Jason client] success];
+        }
+        else {
+            [[Jason client] error];
+        }
+    }
+    else {
+        [[Jason client] error];
+    }
+}
+
+@end
+
+
 # 4 Limitations
 TODO : Write something about the minimum iOS or Android version required for OneSignal integration
 
