@@ -186,7 +186,6 @@ Replace all the content of this header file by the code below :
 //  JasonOnesignalAction.h
 //  Jasonette
 //
-//  Created by DuckProjects.Net on 14/08/20.
 //  Copyright © 2017 Jasonette. All rights reserved.
 //
 #import "JasonAction.h"
@@ -207,7 +206,6 @@ Replace all the content of this Objective-C file by the code below :
 //  JasonOnesignalAction.m
 //  Jasonette
 //
-//  Created by DuckProjects.Net on 14/08/2020.
 //  Copyright © 2017 Jasonette. All rights reserved.
 //
 #import "JasonOnesignalAction.h"
